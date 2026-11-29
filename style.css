@@ -984,3 +984,14 @@ img{max-width:100%;}
 @media(max-width:480px){
     .stats-container{grid-template-columns:1fr;}
 }
+
+/* Footer colours (these variables were never defined) */
+:root{
+    --paddy-900:#0b6b2e;
+    --paddy-700:#12863d;
+    --wheat-300:#ffd700;
+    --wheat-500:#ffd700;
+    --paper:#ffffff;
+    --paper-alt:#ffffff;
+    --font-mono:Arial,Helvetica,sans-serif;
+}
