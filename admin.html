@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | ASLF IAAS Paklihawa</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body class="hidden">
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="admin-logo">
+            <img src="Logo.jpg" alt="ASLF Logo">
+
+            <div>
+                <h2>ASLF Admin</h2>
+                <p>IAAS Paklihawa</p>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-gauge"></i>
+                Dashboard
+            </a>
+
+            <a href="#notices">
+                <i class="fa-solid fa-bullhorn"></i>
+                Manage Notices
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-calendar-days"></i>
+                Activities
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-images"></i>
+                Gallery
+            </a>
+
+            <a href="#members">
+                <i class="fa-solid fa-users"></i>
+                Team Members
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-envelope"></i>
+                Messages
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <button type="button" id="logoutBtn" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+
+        <a href="index.html" class="back-website">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Website
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="admin-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to ASLF Admin Panel</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="fa-solid fa-circle-user"></i>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>ASLF IAAS Paklihawa</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <h2 id="countMembers">00</h2>
+                <p>Team Members</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-images"></i>
+                <h2>00</h2>
+                <p>Gallery Photos</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h2>00</h2>
+                <p>Activities</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-bullhorn"></i>
+                <h2 id="countNotices">00</h2>
+                <p>Notices</p>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="dashboard-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-grid">
+
+                <a href="#notices" class="action-card">
+                    <i class="fa-solid fa-plus"></i>
+                    <h3>Add Notice</h3>
+                    <p>Publish a new notice</p>
+                </a>
+
+                <a href="#" class="action-card">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    <h3>Add Activity</h3>
+                    <p>Update organization activities</p>
+                </a>
+
+                <a href="#" class="action-card">
+                    <i class="fa-solid fa-image"></i>
+                    <h3>Upload Photo</h3>
+                    <p>Add photos to gallery</p>
+                </a>
+
+                <a href="#members" class="action-card">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <h3>Add Member</h3>
+                    <p>Manage team members</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-section" id="members">
+            <h2>Team Members</h2>
+            <form id="memberForm" class="admin-form">
+                <input type="text" id="mName" placeholder="Full name" required>
+                <input type="text" id="mPost" placeholder="Post (e.g. President)" required>
+                <select id="mGroup" required>
+                    <option value="executive">Executive Board</option>
+                    <option value="board">Board Members</option>
+                    <option value="general">General Members</option>
+                </select>
+                <input type="text" id="mPhoto" placeholder="Photo link or file name (e.g. President.JPG)">
+                <input type="url" id="mFacebook" placeholder="Facebook link (optional)">
+                <input type="email" id="mEmail" placeholder="Email (optional)">
+                <input type="number" id="mOrder" placeholder="Order (1 = first)" min="1">
+                <div class="form-actions">
+                    <button type="submit" id="mSaveBtn">Add member</button>
+                    <button type="button" id="mCancel" class="secondary" hidden>Cancel</button>
+                </div>
+            </form>
+            <div id="memberList" class="notice-list">Loading...</div>
+        </section>
+
+        <section class="dashboard-section" id="notices">
+            <h2>Manage Notices</h2>
+            <form id="noticeForm" class="admin-form">
+                <input type="text" id="noticeTitle" placeholder="Notice title" required>
+                <input type="date" id="noticeDate" required>
+                <textarea id="noticeDesc" placeholder="Description" required></textarea>
+                <input type="url" id="noticeImg" placeholder="Image link (optional)">
+                <div class="form-actions">
+                    <button type="submit" id="saveBtn">Publish notice</button>
+                    <button type="button" id="cancelEdit" class="secondary" hidden>Cancel</button>
+                </div>
+            </form>
+            <div id="noticeList" class="notice-list">Loading...</div>
+        </section>
+
+
+        <footer class="admin-footer">
+            © 2026 ASLF IAAS Paklihawa | Admin Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

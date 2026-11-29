@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Team | ASLF IAAS Paklihawa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<img src="Logo.jpg" alt="Logo">
+
+<div>
+<h2>ASLF IAAS Paklihawa</h2>
+<p>Agriculture Student's Liaison Forum</p>
+</div>
+
+</div>
+<nav id="navbar">
+<a href="index.html">Home</a>
+<li class="dropdown">
+<a href="about.html">About Us ▼</a>
+<ul class="dropdown-menu">
+        <li><a href="background.html">Background</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="president.html">President Message</a></li>
+    </ul>
+</li>
+
+<li class="dropdown">
+<a href="#" onclick="return false;">Our Team ▼</a>
+<ul class="dropdown-menu">
+        <li><a href="executive.html">Executive Board Members</a></li>
+        <li><a href="board.html">Board Members</a></li>
+        <li><a href="general.html">General Members</a></li>
+    </ul>
+</li>
+
+<a href="activities.html">Activities</a>
+
+<li class="dropdown">
+    <a href="resources.html">Resources ▼</a>
+
+    <ul class="dropdown-menu">
+        <li><a href="notice.html">Notice Board</a></li>
+        <li><a href="blog.html">News/Blog</a></li>
+        <li><a href="podcast.html">Podcast</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+    </ul>
+</li>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+<section class="page-title">
+
+<h1>Our Team</h1>
+
+<p>Meet the dedicated team behind ASLF IAAS Paklihawa.</p>
+
+</section>
+
+<!-- Executive Board -->
+
+<section class="section">
+
+<h2>General Members</h2>
+
+<div class="cards" id="memberGrid">Loading...</div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-about">
+      <span class="Logo">
+        <img src="Logo.jpg" alt="Logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34">
+            <path d="M24 4 C13 4 6 12 6 22 C6 32 14 40 24 44 C34 40 42 32 42 22 C42 12 35 4 24 4 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12 C24 20 20 24 14 26 M24 12 C24 20 28 24 34 26 M24 12 L24 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text footer-brand"><strong>ASLF IAAS Paklihawa</strong></span>
+      </span>
+      <p>Empowering Agriculture Students through Leadership,
+Innovation and Professional Development.</p>
+    </div>
+
+    <div class="footer-col">
+      <h2>Quick Links</h2>
+     <a href="index.html">Home</a>
+     <a href="about.html">About Us</a>
+     <a href="team.html">Our Team</a>
+     <a href="activities.html">Activities</a>
+     <a href="resources.html">Resources</a>
+     <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h2>Connect with us</h2>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:aslfpak2082@gmail.com" aria-label="Gmail"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <a href="tel:+9779800871361" class="footer-phone"><i class="fa-solid fa-phone"></i> +977 9800871361</a>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <div class="footer-bottom-text">
+      <p>&copy; <span id="year"></span> ASLF, IAAS Paklihawa. All Rights Reserved.</p>
+      <p>Designed by <strong>Mr. Murari Yadav</strong> &middot; <a href="tel:+9779800871361">9800871361</a></p>
+    </div>
+    <div class="footer-share" aria-label="Share this page">
+      <a href="#" id="shareFb" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" id="shareX" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" id="shareLinkedin" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" id="shareMail" aria-label="Share by email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="#" id="shareWhatsapp" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+
+<script>
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    counter.innerText = '0';
+
+    const updateCounter = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+
+        const increment = target / 100;
+
+        if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCounter, 20);
+        } else {
+            counter.innerText = target;
+        }
+    };
+
+    updateCounter();
+});
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const GROUP = 'general';
+firebase.initializeApp(firebaseConfig);
+const grid = document.getElementById('memberGrid');
+firebase.firestore().collection('members').where('group', '==', GROUP).get()
+  .then(snap => {
+    grid.replaceChildren();
+    if (snap.empty) { grid.textContent = 'Ahile kunai member thapiyeko chhaina.'; return; }
+    snap.docs.sort((a, b) => a.data().order - b.data().order).forEach(doc => {
+      const m = doc.data();
+      const card = document.createElement('div'); card.className = 'card';
+      if (m.photo) { const i = document.createElement('img'); i.src = m.photo; i.alt = m.name; card.append(i); }
+      const h3 = document.createElement('h3'); h3.textContent = m.name;
+      const h4 = document.createElement('h4'); h4.textContent = m.post;
+      card.append(h3, h4);
+      const soc = document.createElement('div'); soc.className = 'social';
+      if (m.facebook) { const a = document.createElement('a'); a.href = m.facebook; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Facebook'; soc.append(a); }
+      if (m.email) { const a = document.createElement('a'); a.href = 'mailto:' + m.email; a.textContent = 'Email'; soc.append(a); }
+      card.append(soc);
+      grid.append(card);
+    });
+  })
+  .catch(err => { console.error(err); grid.textContent = 'Members load garna sakiyena.'; });
+</script>
+<script src="menu.js"></script></body>
+</html>

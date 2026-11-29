@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Team | ASLF IAAS Paklihawa</title>
+<title>Notice Board | ASLF IAAS Paklihawa</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -35,7 +34,7 @@
 </li>
 
 <li class="dropdown">
-<a href="team.html">Our Team ▼</a>
+<a href="#" onclick="return false;">Our Team ▼</a>
 <ul class="dropdown-menu">
         <li><a href="executive.html">Executive Board Members</a></li>
         <li><a href="board.html">Board Members</a></li>
@@ -62,72 +61,48 @@
 </header>
 
 <center><h1>Notice Board</h1></center>
- 
-    <div class="notice-container">
 
-        <!-- card 1 -->
+<div class="notice-container" id="noticeBoard">
+    <p>Loading notices...</p>
+</div>
 
-        <div class="notice-card">
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const board = document.getElementById('noticeBoard');
 
-            <img src="images/notice1.jpg" alt="Notice">
-
-            <div class="notice-content">
-
-                <span>📅 July 20, 2026</span>
-
-                <h3>Notice Title</h3>
-
-                <p>
-                   membership form.
-                </p>
-
-                <button class="btn">Join Now</button>
-
-            </div>
-
-        </div>
-   <!-- card 2 -->
-
-        <div class="notice-card">
-
-            <img src="images/notice2.jpg" alt="Notice">
-
-            <div class="notice-content">
-
-                <span>📅 August 15, 2026</span>
-
-                <h3>Notice Title</h3>
-
-                <p>
-                    Annual General Meeting Announcement.
-                </p>
-
-                <button class="btn">Read More</button>
-
-            </div>
-
-        </div>
-     </div>   
-
-     <!-- card 3 -->
-
-        <div class="notice-card">
-
-            <img src="images/notice3.jpg" alt="Notice">
-
-            <div class="notice-content">
-
-                <span>📅 August 15, 2026</span>
-
-                <h3>Notice Title</h3>
-
-                <p>
-                    some important information.
-                </p>
-
-                <button class="btn">Read More</button>
-
-            </div>
-
-        </div>
-     </div>   
+firebase.firestore().collection('notices').orderBy('createdAt', 'desc').get()
+  .then(snap => {
+    board.replaceChildren();
+    if (snap.empty) { board.textContent = 'Ahile kunai notice chhaina.'; return; }
+    snap.forEach(doc => {
+      const n = doc.data();
+      const card = document.createElement('div');
+      card.className = 'notice-card';
+      if (n.imageUrl) {
+        const img = document.createElement('img');
+        img.src = n.imageUrl; img.alt = n.title;
+        card.append(img);
+      }
+      const body = document.createElement('div');
+      body.className = 'notice-content';
+      const date = document.createElement('span');
+      date.textContent = '\u{1F4C5} ' + n.date;
+      const h = document.createElement('h3');
+      h.textContent = n.title;
+      const p = document.createElement('p');
+      p.textContent = n.description;
+      body.append(date, h, p);
+      card.append(body);
+      board.append(card);
+    });
+  })
+  .catch(err => {
+    console.error(err);
+    board.textContent = 'Notice load garna sakiyena. Pachhi feri try garnus.';
+  });
+</script>
+<script src="menu.js"></script></body>
+</html>

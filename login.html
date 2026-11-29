@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | ASLF IAAS Paklihawa</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-body">
+<form class="login-box" id="loginForm">
+  <img src="Logo.jpg" alt="ASLF Logo">
+  <h1>Admin login</h1>
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="password" id="password" placeholder="Password" required>
+  <p class="form-error" id="err" role="alert"></p>
+  <button type="submit">Log in</button>
+</form>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+auth.onAuthStateChanged(u => { if (u) location.href = 'admin.html'; });
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await auth.signInWithEmailAndPassword(email.value, password.value);
+  } catch (x) {
+    err.textContent = x.code;
+  }
+});
+</script>
+</body>
+</html>

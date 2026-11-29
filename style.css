@@ -316,8 +316,9 @@ nav a{
     border:0;
     border-radius:15px;
     box-shadow:0 5px 15px rgba(0,0,0,0.2);
-    
-    /* ===========================
+}
+
+/* ===========================
 Latest News & Events
 =========================== */
 
@@ -581,14 +582,13 @@ grid-template-columns:1fr;
 gap:20px;
 }
 
-}
-
 iframe{
 height:300px;
 }
 
 }
- =========================================================
+
+/* =========================================================
 Footer
    ========================================================= */
 .site-footer{background:var(--paddy-900);color:var(--paper-alt);padding:64px 0 0;}
@@ -923,4 +923,64 @@ body{
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+/* Team member cards */
+#memberGrid{
+    grid-template-columns:repeat(auto-fit,minmax(230px,280px));
+    justify-content:center;
+}
+#memberGrid .card img{
+    height:300px;
+    object-position:top;
+}
+
+/* ===========================
+   Mobile menu + responsive (keep at the very end of the file)
+=========================== */
+header{background:#0b6b2e;}
+nav a{color:#fff;}
+.dropdown-menu li a{color:#070707;}
+img{max-width:100%;}
+.menu-toggle{
+    display:none;
+    background:none;
+    border:0;
+    color:#fff;
+    font-size:30px;
+    line-height:1;
+    padding:4px 10px;
+    cursor:pointer;
+}
+
+@media(max-width:900px){
+    header{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 15px;}
+    .logo{flex-direction:row;text-align:left;gap:10px;}
+    .logo img{width:48px;height:48px;margin:0;}
+    .logo h2{font-size:16px;}
+    .logo p{font-size:11px;}
+    .menu-toggle{display:block;}
+
+    nav{display:none;width:100%;flex-direction:column;gap:0;margin-top:10px;padding:0;background:#0b6b2e;border-radius:0;box-shadow:none;}
+    nav.active{display:flex;}
+    nav a{display:block;margin:0;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px;color:#fff;}
+
+    .dropdown{display:block;width:100%;}
+    .dropdown-menu{position:static;display:none;min-width:0;max-width:none;box-shadow:none;background:rgba(0,0,0,.2);}
+    .dropdown:hover .dropdown-menu{display:none;}
+    .dropdown.open .dropdown-menu{display:block;}
+    .dropdown-menu li{padding:0;font-size:15px;}
+    .dropdown-menu li a{color:#fff;padding:12px 24px;font-size:15px;}
+
+    .hero{height:auto;min-height:70vh;padding:60px 20px;}
+    .hero h1{font-size:30px;}
+    .hero p{width:100%;font-size:16px;line-height:1.6;}
+    .section,.statistics,.news-events,.map-section{padding:50px 5%;}
+    .stats-container{grid-template-columns:1fr 1fr;}
+    .stat-box{width:auto;}
+    .news-card,.notice-card{width:100%;max-width:100%;}
+    .footer-grid{grid-template-columns:1fr;gap:24px;}
+    .map-section iframe{height:300px;}
+}
+@media(max-width:480px){
+    .stats-container{grid-template-columns:1fr;}
 }

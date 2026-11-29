@@ -33,7 +33,7 @@
 </li>
 
 <li class="dropdown">
-<a href="team.html">Our Team ▼</a>
+<a href="#" onclick="return false;">Our Team ▼</a>
 <ul class="dropdown-menu">
         <li><a href="executive.html">Executive Board Members</a></li>
         <li><a href="board.html">Board Members</a></li>
@@ -73,101 +73,7 @@
 
 <h2>Executive Board</h2>
 
-<div class="cards">
-
-<div class="card">
-
-    <img src="President.JPG" alt="President">
-
-    <h3>Sandeep Maurya</h3>
-
-    <h4>President</h4>
- <p>
-       
-    </p>
-   
-    <div class="social">
-
-        <a href="#">Facebook</a>
-
-        <a href="#">Email</a>
- <p>
-       
-    </p>
-    </div>
-
-</div>
-
-
-<div class="card">
-
-<img src="vice-president.jpg" alt="Vice President">
-
-<h3>Full Name</h3>
-
-<h4>Vice President</h4>
- <p>
-       
-    </p>
-
-    <div class="social">
-
-        <a href="#">Facebook</a>
-
-        <a href="#">Email</a>
- <p>
-       
-    </p>
-    </div>
-</div>
-
-<div class="card">
-
-<img src="images/secretary.jpg" alt="Secretary">
-
-<h3>Full Name</h3>
-
-<h4>Secretary</h4>
- <p>
-       
-    </p>
-
-    <div class="social">
-
-        <a href="#">Facebook</a>
-
-        <a href="#">Email</a>
- <p>
-       
-    </p>
-    </div>
-
-</div>
-
-<div class="card">
-
-<img src="images/Treasurer.jpg" alt="Treasurer">
-
-<h3>Full Name</h3>
-
-<h4>Treasurer</h4>
- <p>
-       
-    </p>
-
-    <div class="social">
-
-        <a href="#">Facebook</a>
-
-        <a href="#">Email</a>
- <p>
-       
-    </p>
-    </div>
-
-</div>
-
-</div>
+<div class="cards" id="memberGrid">Loading...</div>
 
 </section>
 
@@ -250,5 +156,32 @@ counters.forEach(counter => {
     updateCounter();
 });
 </script>
-</body>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const GROUP = 'executive';
+firebase.initializeApp(firebaseConfig);
+const grid = document.getElementById('memberGrid');
+firebase.firestore().collection('members').where('group', '==', GROUP).get()
+  .then(snap => {
+    grid.replaceChildren();
+    if (snap.empty) { grid.textContent = 'Ahile kunai member thapiyeko chhaina.'; return; }
+    snap.docs.sort((a, b) => a.data().order - b.data().order).forEach(doc => {
+      const m = doc.data();
+      const card = document.createElement('div'); card.className = 'card';
+      if (m.photo) { const i = document.createElement('img'); i.src = m.photo; i.alt = m.name; card.append(i); }
+      const h3 = document.createElement('h3'); h3.textContent = m.name;
+      const h4 = document.createElement('h4'); h4.textContent = m.post;
+      card.append(h3, h4);
+      const soc = document.createElement('div'); soc.className = 'social';
+      if (m.facebook) { const a = document.createElement('a'); a.href = m.facebook; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Facebook'; soc.append(a); }
+      if (m.email) { const a = document.createElement('a'); a.href = 'mailto:' + m.email; a.textContent = 'Email'; soc.append(a); }
+      card.append(soc);
+      grid.append(card);
+    });
+  })
+  .catch(err => { console.error(err); grid.textContent = 'Members load garna sakiyena.'; });
+</script>
+<script src="menu.js"></script></body>
 </html>
