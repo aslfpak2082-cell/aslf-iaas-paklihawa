@@ -125,97 +125,8 @@
 
     <!-- ================= GALLERY GRID ================= -->
 
-    <div class="gallery-grid">
-
-        <div class="gallery-card">
-
-            <div class="image-box">
-                <img src="images/gallery/photo1.jpg"
-                alt="ASLF Leadership Training">
-            </div>
-
-            <div class="photo-info">
-                <h3>Leadership Training</h3>
-                <p>Leadership and student development activities.</p>
-            </div>
-
-        </div>
-
-
-        <div class="gallery-card">
-
-            <div class="image-box">
-                <img src="images/gallery/photo2.jpg"
-                alt="Agricultural Workshop">
-            </div>
-
-            <div class="photo-info">
-                <h3>Agricultural Workshop</h3>
-                <p>Learning and sharing agricultural knowledge.</p>
-            </div>
-
-        </div>
-
-
-        <div class="gallery-card">
-
-            <div class="image-box">
-                <img src="images/gallery/photo3.jpg"
-                alt="ASLF Students">
-            </div>
-
-            <div class="photo-info">
-                <h3>Student Activities</h3>
-                <p>Active participation of agriculture students.</p>
-            </div>
-
-        </div>
-
-
-        <div class="gallery-card">
-
-            <div class="image-box">
-                <img src="images/gallery/photo4.jpg"
-                alt="ASLF Field Activities">
-            </div>
-
-            <div class="photo-info">
-                <h3>Field Activities</h3>
-                <p>Practical learning and field experiences.</p>
-            </div>
-
-        </div>
-
-
-        <div class="gallery-card">
-
-            <div class="image-box">
-                <img src="images/gallery/photo5.jpg"
-                alt="ASLF Team">
-            </div>
-
-            <div class="photo-info">
-                <h3>Teamwork</h3>
-                <p>Working together for agricultural development.</p>
-            </div>
-
-        </div>
-
-
-        <div class="gallery-card">
-
-            <div class="image-box">
-                <img src="images/gallery/photo6.jpg"
-                alt="ASLF Memories">
-            </div>
-
-            <div class="photo-info">
-                <h3>ASLF Memories</h3>
-                <p>Moments from our memorable programs.</p>
-            </div>
-
-        </div>
-
+    <div class="gallery-grid" id="galleryGrid">
+        <p>Loading photos...</p>
     </div>
 
 </section>
@@ -302,5 +213,32 @@
 
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const grid = document.getElementById('galleryGrid');
+firebase.firestore().collection('gallery').orderBy('createdAt', 'desc').get()
+  .then(snap => {
+    grid.replaceChildren();
+    if (snap.empty) { grid.textContent = 'Ahile kunai photo thapiyeko chhaina.'; return; }
+    snap.forEach(doc => {
+      const p = doc.data();
+      const card = document.createElement('div'); card.className = 'gallery-card';
+      const box = document.createElement('div'); box.className = 'image-box';
+      const img = document.createElement('img'); img.src = p.imageUrl; img.alt = p.title; img.loading = 'lazy';
+      box.append(img);
+      const info = document.createElement('div'); info.className = 'photo-info';
+      const h3 = document.createElement('h3'); h3.textContent = p.title;
+      const d = document.createElement('p'); d.textContent = p.caption || '';
+      info.append(h3, d);
+      card.append(box, info);
+      grid.append(card);
+    });
+  })
+  .catch(err => { console.error(err); grid.textContent = 'Photos load garna sakiyena.'; });
+</script>
+<script src="menu.js"></script>
 </body>
 </html>

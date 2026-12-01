@@ -8,6 +8,8 @@ auth.onAuthStateChanged(user => {
   document.body.classList.remove('hidden');
   loadNotices();
   loadMembers();
+  loadPhotos();
+  loadMessages();
 });
 
 $('logoutBtn').addEventListener('click', () => auth.signOut());
@@ -157,6 +159,113 @@ function loadMembers() {
       actions.append(edit, del);
       row.append(info, actions);
       list.append(row);
+    });
+  });
+}
+
+// ----- Gallery -----
+const pForm = $('photoForm');
+let editingPhoto = null;
+
+function resetPhoto() {
+  pForm.reset();
+  editingPhoto = null;
+  $('pSaveBtn').textContent = 'Add photo';
+  $('pCancel').hidden = true;
+}
+$('pCancel').addEventListener('click', resetPhoto);
+
+pForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {
+    title: $('pTitle').value.trim(),
+    caption: $('pCaption').value.trim(),
+    imageUrl: $('pUrl').value.trim()
+  };
+  try {
+    if (editingPhoto) {
+      await db.collection('gallery').doc(editingPhoto).update(data);
+    } else {
+      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection('gallery').add(data);
+    }
+    resetPhoto();
+  } catch (err) {
+    alert('Save hune bhayena: ' + err.message);
+  }
+});
+
+function loadPhotos() {
+  db.collection('gallery').orderBy('createdAt', 'desc').onSnapshot(snap => {
+    $('countPhotos').textContent = snap.size;
+    const list = $('photoList');
+    list.replaceChildren();
+    if (snap.empty) { list.textContent = 'Kunai photo chaina. Mathi ko form bata pahilo photo thapnus.'; return; }
+    snap.forEach(doc => {
+      const p = doc.data();
+      const row = document.createElement('div');
+      row.className = 'notice-row';
+      const left = document.createElement('div');
+      left.className = 'left';
+      const img = document.createElement('img');
+      img.className = 'thumb'; img.src = p.imageUrl; img.alt = '';
+      const info = document.createElement('div');
+      const t = document.createElement('strong'); t.textContent = p.title;
+      const c = document.createElement('small'); c.textContent = p.caption || '';
+      info.append(t, c);
+      left.append(img, info);
+      const actions = document.createElement('div');
+      actions.className = 'row-actions';
+      const edit = document.createElement('button');
+      edit.textContent = 'Edit';
+      edit.onclick = () => {
+        editingPhoto = doc.id;
+        $('pTitle').value = p.title; $('pCaption').value = p.caption || ''; $('pUrl').value = p.imageUrl;
+        $('pSaveBtn').textContent = 'Save changes';
+        $('pCancel').hidden = false;
+        pForm.scrollIntoView({ behavior: 'smooth' });
+      };
+      const del = document.createElement('button');
+      del.textContent = 'Delete'; del.className = 'danger';
+      del.onclick = () => { if (confirm('Yo photo delete garne?')) doc.ref.delete(); };
+      actions.append(edit, del);
+      row.append(left, actions);
+      list.append(row);
+    });
+  });
+}
+
+// ----- Messages (from the contact form) -----
+function loadMessages() {
+  db.collection('messages').orderBy('createdAt', 'desc').onSnapshot(snap => {
+    const list = $('messageList');
+    list.replaceChildren();
+    const unread = snap.docs.filter(d => !d.data().read).length;
+    $('newMsgs').textContent = unread ? '(' + unread + ' new)' : '';
+    if (snap.empty) { list.textContent = 'Kunai message aayeko chhaina.'; return; }
+    snap.forEach(doc => {
+      const m = doc.data();
+      const box = document.createElement('div');
+      box.className = 'msg' + (m.read ? '' : ' unread');
+      const t = document.createElement('strong'); t.textContent = m.subject;
+      const who = document.createElement('small');
+      const when = m.createdAt ? m.createdAt.toDate().toLocaleString() : '';
+      who.textContent = m.name + ' \u00b7 ' + m.email + (when ? ' \u00b7 ' + when : '');
+      const body = document.createElement('p'); body.textContent = m.message;
+      const actions = document.createElement('div'); actions.className = 'row-actions';
+      const reply = document.createElement('a');
+      reply.className = 'reply'; reply.textContent = 'Reply';
+      reply.href = 'mailto:' + m.email + '?subject=' + encodeURIComponent('Re: ' + m.subject);
+      const mark = document.createElement('button');
+      mark.textContent = m.read ? 'Mark unread' : 'Mark read';
+      mark.className = 'secondary';
+      mark.onclick = () => doc.ref.update({ read: !m.read });
+      const del = document.createElement('button');
+      del.textContent = 'Delete'; del.className = 'danger';
+      del.onclick = () => { if (confirm('Yo message delete garne?')) doc.ref.delete(); };
+      actions.append(reply, mark, del);
+      box.append(t, who, body, actions);
+      list.append(box);
     });
   });
 }

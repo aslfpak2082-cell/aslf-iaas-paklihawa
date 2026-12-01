@@ -157,7 +157,7 @@
             <p>Fill out the form below and we'll get back to you.</p>
 
             
-<form action="https://formsubmit.co/aslfpak2082@gmail.com" method="POST">
+<form id="contactForm" action="https://formsubmit.co/aslfpak2082@gmail.com" method="POST">
 
     <input type="text"
            name="name"
@@ -268,42 +268,34 @@ loading="lazy">
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script>
-
-emailjs.init("7JR1TuK1KpFPgXE1d");
-
-
-document.getElementById("contact-form").addEventListener("submit",function(e){
-
-e.preventDefault();
-
-emailjs.sendForm(
-"service_qeje8tj",
-"template_thoc4wc",
-this
-)
-
-.then(function(){
-
-alert("Message Sent Successfully!");
-
-document.getElementById("contact-form").reset();
-
-})
-
-.catch(function(error){
-
-console.log(error);
-
-alert("Failed to Send Message");
-
+firebase.initializeApp(firebaseConfig);
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const f = form.elements;
+  try {
+    // admin panel ko lagi save garne (4 second ma nabhaye email ko tarika ma janne)
+    await Promise.race([
+      firebase.firestore().collection('messages').add({
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        subject: f.subject.value.trim(),
+        message: f.message.value.trim(),
+        read: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }),
+      new Promise((_, rej) => setTimeout(rej, 4000))
+    ]);
+  } catch (err) { console.error(err); }
+  form.submit(); // pahila jastai email pani pathaune
 });
-
-});
-
 </script>
-
-<script src="menu.js"></script></body>
+<script src="menu.js"></script>
+</body>
 </html>

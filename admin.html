@@ -49,7 +49,7 @@
                 Activities
             </a>
 
-            <a href="#">
+            <a href="#gallery">
                 <i class="fa-solid fa-images"></i>
                 Gallery
             </a>
@@ -59,7 +59,7 @@
                 Team Members
             </a>
 
-            <a href="#">
+            <a href="#messages">
                 <i class="fa-solid fa-envelope"></i>
                 Messages
             </a>
@@ -116,7 +116,7 @@
 
             <div class="stat-card">
                 <i class="fa-solid fa-images"></i>
-                <h2>00</h2>
+                <h2 id="countPhotos">00</h2>
                 <p>Gallery Photos</p>
             </div>
 
@@ -155,7 +155,7 @@
                     <p>Update organization activities</p>
                 </a>
 
-                <a href="#" class="action-card">
+                <a href="#gallery" class="action-card">
                     <i class="fa-solid fa-image"></i>
                     <h3>Upload Photo</h3>
                     <p>Add photos to gallery</p>
@@ -171,6 +171,25 @@
 
         </section>
 
+
+        <section class="dashboard-section" id="messages">
+            <h2>Messages <span id="newMsgs"></span></h2>
+            <div id="messageList" class="notice-list">Loading...</div>
+        </section>
+
+        <section class="dashboard-section" id="gallery">
+            <h2>Gallery</h2>
+            <form id="photoForm" class="admin-form">
+                <input type="text" id="pTitle" placeholder="Photo title" required>
+                <input type="text" id="pCaption" placeholder="Short description (optional)">
+                <input type="text" id="pUrl" placeholder="Photo link or file name (e.g. images/gallery/photo1.jpg)" required>
+                <div class="form-actions">
+                    <button type="submit" id="pSaveBtn">Add photo</button>
+                    <button type="button" id="pCancel" class="secondary" hidden>Cancel</button>
+                </div>
+            </form>
+            <div id="photoList" class="notice-list">Loading...</div>
+        </section>
 
         <section class="dashboard-section" id="members">
             <h2>Team Members</h2>
