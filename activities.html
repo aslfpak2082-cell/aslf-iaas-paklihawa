@@ -71,115 +71,10 @@
 
 <section class="activities">
 
-<div class="cards">
-<div class="card">
-<img src="activity1.jpg" alt="Leadership Training">
-
-<div class="activity-content">
-
-<span><i class="fas fa-calendar"></i> July 2026</span>
-
-<h3>Leadership Training</h3>
-
-<p>Leadership development program for agriculture students.</p>
-
-<a href="#">Read More</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<img src="activity2.jpg" alt="Field Visit">
-
-<div class="activity-content">
-
-<span><i class="fas fa-calendar"></i> August 2026</span>
-
-<h3>Field Visit</h3>
-
-<p>Educational field visit for practical agricultural learning.</p>
-
-<a href="#">Read More</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<img src="activity3.jpg" alt="Workshop">
-
-<div class="activity-content">
-
-<span><i class="fas fa-calendar"></i> September 2026</span>
-
-<h3>Workshop</h3>
-
-<p>Skill development workshop organized by ASLF.</p>
-
-<a href="#">Read More</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<img src="activity4.jpg" alt="Seminar">
-
-<div class="activity-content">
-
-<span><i class="fas fa-calendar"></i> October 2026</span>
-
-<h3>Agricultural Seminar</h3>
-
-<p>Seminar with experts on modern agriculture.</p>
-
-<a href="#">Read More</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<img src="activity5.jpg" alt="Tree Plantation">
-
-<div class="activity-content">
-
-<span><i class="fas fa-calendar"></i> November 2026</span>
-
-<h3>Tree Plantation</h3>
-
-<p>Environmental conservation through plantation campaign.</p>
-
-<a href="#">Read More</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<img src="activity6.jpg" alt="Community Service">
-
-<div class="activity-content">
-
-<span><i class="fas fa-calendar"></i> December 2026</span>
-
-<h3>Community Service</h3>
-
-<p>Community outreach and volunteer activities.</p>
-
-<a href="#">Read More</a>
-
-</div>
-
-</div>
+<div class="cards" id="activityGrid">Loading...</div>
 
 </section>
+
 <footer class="footer">
 
 <div class="footer-container">
@@ -230,5 +125,34 @@
 
 </footer>
 
-<script src="menu.js"></script></body>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const grid = document.getElementById('activityGrid');
+firebase.firestore().collection('activities').orderBy('date', 'desc').get()
+  .then(snap => {
+    grid.replaceChildren();
+    if (snap.empty) { grid.textContent = 'Ahile kunai activity thapiyeko chhaina.'; return; }
+    snap.forEach(doc => {
+      const a = doc.data();
+      const card = document.createElement('div'); card.className = 'card';
+      if (a.imageUrl) { const i = document.createElement('img'); i.src = a.imageUrl; i.alt = a.title; i.loading = 'lazy'; card.append(i); }
+      const body = document.createElement('div'); body.className = 'activity-content';
+      const when = new Date(a.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const span = document.createElement('span');
+      const icon = document.createElement('i'); icon.className = 'fas fa-calendar';
+      span.append(icon, ' ' + when);
+      const h3 = document.createElement('h3'); h3.textContent = a.title;
+      const p = document.createElement('p'); p.textContent = a.description;
+      body.append(span, h3, p);
+      card.append(body);
+      grid.append(card);
+    });
+  })
+  .catch(err => { console.error(err); grid.textContent = 'Activities load garna sakiyena.'; });
+</script>
+<script src="menu.js"></script>
+</body>
 </html>

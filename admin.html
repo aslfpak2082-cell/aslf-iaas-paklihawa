@@ -44,10 +44,10 @@
                 Manage Notices
             </a>
 
-            <a href="#">
-                <i class="fa-solid fa-calendar-days"></i>
-                Activities
-            </a>
+           <a href="#activities">
+             <i class="fa-solid fa-calendar-days"></i>
+              Activities
+           </a>
 
             <a href="#gallery">
                 <i class="fa-solid fa-images"></i>
@@ -122,7 +122,7 @@
 
             <div class="stat-card">
                 <i class="fa-solid fa-calendar-check"></i>
-                <h2>00</h2>
+                <h2 id="countActivities">00</h2>
                 <p>Activities</p>
             </div>
 
@@ -166,16 +166,88 @@
                     <h3>Add Member</h3>
                     <p>Manage team members</p>
                 </a>
-
+                
+                <a href="#activities" class="action-card">
+                   <i class="fa-solid fa-calendar-plus"></i>
+                   <h3>Add Activity</h3>
+                   <p>Update organization activities</p>
+                </a>
             </div>
 
         </section>
 
+<!-- ACTIVITIES MANAGEMENT -->
 
-        <section class="dashboard-section" id="messages">
-            <h2>Messages <span id="newMsgs"></span></h2>
-            <div id="messageList" class="notice-list">Loading...</div>
-        </section>
+<section class="dashboard-section" id="activities">
+
+    <h2>Manage Activities</h2>
+
+    <form id="activityForm" class="admin-form">
+
+        <input
+            type="text"
+            id="activityTitle"
+            placeholder="Activity title"
+            required
+        >
+
+        <input
+            type="date"
+            id="activityDate"
+            required
+        >
+
+        <textarea
+            id="activityDesc"
+            placeholder="Activity description"
+            required
+        ></textarea>
+
+        <input
+            type="url"
+            id="activityImg"
+            placeholder="Activity image URL (optional)"
+        >
+
+        <div class="form-actions">
+
+            <button type="submit" id="activitySaveBtn">
+                Add Activity
+            </button>
+
+            <button
+                type="button"
+                id="activityCancel"
+                class="secondary"
+                hidden
+            >
+                Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+    <div id="activityList" class="notice-list">
+        Loading...
+    </div>
+
+</section>
+       
+<section class="dashboard-section" id="messages">
+
+    <h2>Messages</h2>
+
+    <p>Total Messages: <strong id="countMessages">0</strong></p>
+
+    <p>Unread Messages: <strong id="newMsgs">0</strong></p>
+
+    <div id="messageList" class="notice-list">
+        Loading...
+    </div>
+
+</section>
+
 
         <section class="dashboard-section" id="gallery">
             <h2>Gallery</h2>

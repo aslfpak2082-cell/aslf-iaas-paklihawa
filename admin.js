@@ -9,6 +9,7 @@ auth.onAuthStateChanged(user => {
   loadNotices();
   loadMembers();
   loadPhotos();
+  loadActivities();
   loadMessages();
 });
 
@@ -235,13 +236,119 @@ function loadPhotos() {
   });
 }
 
+// ----- Activities -----
+const aForm = $('activityForm');
+let editingActivity = null;
+
+function resetActivity() {
+  aForm.reset();
+  editingActivity = null;
+  $('activityDate').valueAsDate = new Date();
+  $('activitySaveBtn').textContent = 'Add Activity';
+  $('activityCancel').hidden = true;
+}
+
+resetActivity();
+
+$('activityCancel').addEventListener('click', resetActivity);
+
+aForm.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const data = {
+    title: $('activityTitle').value.trim(),
+    date: $('activityDate').value,
+    description: $('activityDesc').value.trim(),
+    imageUrl: $('activityImg').value.trim()
+  };
+
+  try {
+    if (editingActivity) {
+      await db.collection('activities').doc(editingActivity).update(data);
+    } else {
+      await db.collection('activities').add(data);
+    }
+
+    resetActivity();
+    alert('Activity saved successfully!');
+  } catch (err) {
+    alert('Save huna sakena: ' + err.message);
+  }
+});
+
+function loadActivities() {
+  db.collection('activities').orderBy('date', 'desc').onSnapshot(snap => {
+    $('countActivities').textContent = snap.size;
+
+    const list = $('activityList');
+    list.replaceChildren();
+
+    if (snap.empty) {
+      list.textContent = 'Kunai activity chaina. Mathi ko form bata activity thapnus.';
+      return;
+    }
+
+    snap.forEach(doc => {
+      const a = doc.data();
+
+      const row = document.createElement('div');
+      row.className = 'notice-row';
+
+      const info = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = a.title;
+
+      const date = document.createElement('small');
+      date.textContent = a.date;
+
+      info.append(title, date);
+
+      const actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      const edit = document.createElement('button');
+      edit.textContent = 'Edit';
+
+      edit.onclick = () => {
+        editingActivity = doc.id;
+
+        $('activityTitle').value = a.title;
+        $('activityDate').value = a.date;
+        $('activityDesc').value = a.description || '';
+        $('activityImg').value = a.imageUrl || '';
+
+        $('activitySaveBtn').textContent = 'Save changes';
+        $('activityCancel').hidden = false;
+
+        aForm.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      const del = document.createElement('button');
+      del.textContent = 'Delete';
+      del.className = 'danger';
+
+      del.onclick = async () => {
+        if (confirm('Yo activity delete garne?')) {
+          await doc.ref.delete();
+        }
+      };
+
+      actions.append(edit, del);
+      row.append(info, actions);
+      list.append(row);
+    });
+  });
+}
+
+
 // ----- Messages (from the contact form) -----
 function loadMessages() {
   db.collection('messages').orderBy('createdAt', 'desc').onSnapshot(snap => {
     const list = $('messageList');
     list.replaceChildren();
     const unread = snap.docs.filter(d => !d.data().read).length;
-    $('newMsgs').textContent = unread ? '(' + unread + ' new)' : '';
+    $('countMessages').textContent = snap.size;
+    $('newMsgs').textContent = unread;
     if (snap.empty) { list.textContent = 'Kunai message aayeko chhaina.'; return; }
     snap.forEach(doc => {
       const m = doc.data();
