@@ -11,6 +11,7 @@ auth.onAuthStateChanged(user => {
   loadPhotos();
   loadActivities();
   loadMessages();
+  loaddocuments();
 });
 
 $('logoutBtn').addEventListener('click', () => auth.signOut());
@@ -375,4 +376,160 @@ function loadMessages() {
       list.append(box);
     });
   });
+}
+// ----- PDF Downloads Management -----
+
+const CLOUD_NAME = "cizs81c";
+const UPLOAD_PRESET = "aslf-pdf-uploads";
+
+const docUploadBtn = $("docUploadBtn");
+
+if (docUploadBtn) {
+  docUploadBtn.addEventListener("click", async () => {
+    const title = $("docTitle").value.trim();
+    const category = $("docCategory").value;
+    const semester = $("docSemester").value;
+    const subject = $("docSubject").value.trim();
+    const file = $("docFile").files[0];
+    const status = $("uploadStatus");
+
+    if (!title || !category || !file) {
+      alert("Please fill all required fields and select a PDF.");
+      return;
+    }
+
+    if (file.type !== "application/pdf") {
+      alert("Please select a PDF file only.");
+      return;
+    }
+
+    // Basic frontend size check: maximum 10 MB
+    if (file.size > 10 * 1024 * 1024) {
+      alert("PDF file must be smaller than 10 MB.");
+      return;
+    }
+
+    docUploadBtn.disabled = true;
+    status.textContent = "Uploading PDF... Please wait.";
+
+    try {
+      // Upload PDF to Cloudinary
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error?.message || "Cloudinary upload failed.");
+      }
+
+      // Save PDF information in Firestore
+      await db.collection("documents").add({
+        title: title,
+        category: category,
+        semester: category === "Notes" ? semester : "",
+        subject: category === "Notes" ? subject : "",
+        fileUrl: result.secure_url,
+        publicId: result.public_id,
+        fileName: file.name,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      status.textContent = "PDF uploaded successfully!";
+      $("docTitle").value = "";
+      $("docSubject").value = "";
+      $("docFile").value = "";
+
+      alert("PDF uploaded successfully!");
+
+    } catch (error) {
+      console.error("PDF Upload Error:", error);
+      status.textContent = "Upload failed: " + error.message;
+      alert("Upload failed: " + error.message);
+
+    } finally {
+      docUploadBtn.disabled = false;
+    }
+  });
+}
+
+
+// Show uploaded PDFs in Admin Dashboard
+function loadDocuments() {
+  const list = $("documentList");
+
+  if (!list) return;
+
+  db.collection("documents")
+    .orderBy("createdAt", "desc")
+    .onSnapshot(snapshot => {
+
+      list.replaceChildren();
+
+      if (snapshot.empty) {
+        list.textContent = "No documents uploaded yet.";
+        return;
+      }
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+
+        const row = document.createElement("div");
+        row.className = "notice-row";
+
+        const info = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = data.title;
+
+        const details = document.createElement("small");
+        details.textContent =
+          data.category +
+          (data.semester ? " | " + data.semester : "") +
+          (data.subject ? " | " + data.subject : "");
+
+        info.append(title, details);
+
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        const view = document.createElement("a");
+        view.href = data.fileUrl;
+        view.target = "_blank";
+        view.rel = "noopener noreferrer";
+        view.textContent = "View PDF";
+        view.className = "reply";
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "danger";
+
+        del.onclick = async () => {
+          if (confirm("Are you sure you want to remove this document?")) {
+            try {
+              // This removes the Firestore listing only.
+              await doc.ref.delete();
+            } catch (error) {
+              alert("Delete failed: " + error.message);
+            }
+          }
+        };
+
+        actions.append(view, del);
+        row.append(info, actions);
+        list.append(row);
+      });
+    }, error => {
+      console.error("Documents loading error:", error);
+      list.textContent = "Could not load documents.";
+    });
 }
