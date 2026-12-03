@@ -1392,3 +1392,131 @@ img{max-width:100%;}
         font-size: 12px;
     }
 }
+
+/* IAAS NEPAL STYLE ASLF FOOTER */
+
+.aslf-footer {
+    background: #08752f;
+    color: white;
+    margin-top: 50px;
+    padding: 65px 8% 0;
+}
+
+.aslf-footer-main {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 70px;
+    align-items: start;
+    min-height: 250px;
+}
+
+/* BRAND */
+
+.footer-brand img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+    margin-bottom: 25px;
+}
+
+.footer-brand p {
+    max-width: 350px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e8f5e9;
+}
+
+/* QUICK LINKS */
+
+.footer-quicklinks h2,
+.footer-connect h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.footer-quicklinks a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 13px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.footer-quicklinks a:hover {
+    color: #c8e6c9;
+    padding-left: 5px;
+}
+
+/* SOCIAL ICONS */
+
+.footer-social-icons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-social-icons a {
+    color: white;
+    font-size: 27px;
+    transition: 0.3s;
+}
+
+.footer-social-icons a:hover {
+    color: #c8e6c9;
+    transform: translateY(-4px);
+}
+
+/* BOTTOM */
+
+.footer-bottom {
+    max-width: 1250px;
+    margin: auto;
+    border-top: 1px solid rgba(255,255,255,0.35);
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    color: #e8f5e9;
+    line-height: 1.6;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .aslf-footer {
+        padding: 40px 7% 0;
+    }
+
+    .aslf-footer-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        min-height: auto;
+    }
+
+    .footer-brand img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-social-icons {
+        gap: 22px;
+    }
+}
