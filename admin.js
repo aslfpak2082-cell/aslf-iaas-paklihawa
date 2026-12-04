@@ -419,7 +419,7 @@ if (docUploadBtn) {
       formData.append("upload_preset", UPLOAD_PRESET);
 
       const response = await fetch(
-        `https://api.cloudinary.com/v1_1/cizst81c/auto/upload`,
+       `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`
         {
           method: "POST",
           body: formData
