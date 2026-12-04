@@ -1520,3 +1520,93 @@ img{max-width:100%;}
         gap: 22px;
     }
 }
+
+/* Dynamic Downloads Section */
+
+.dynamic-downloads {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dynamic-category-heading {
+    margin: 25px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #2e7d32;
+    color: #245b2a;
+}
+
+.dynamic-semester-heading {
+    margin: 20px 0 12px;
+    color: #333;
+}
+
+.dynamic-document-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.dynamic-document-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dynamic-document-card h3 {
+    margin: 0 0 10px;
+    color: #245b2a;
+    font-size: 18px;
+}
+
+.document-details {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.view-pdf-btn,
+.download-pdf-btn {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.view-pdf-btn {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.download-pdf-btn {
+    background: #eeeeee;
+    color: #333;
+}
+
+.view-pdf-btn:hover {
+    background: #1b5e20;
+}
+
+.download-pdf-btn:hover {
+    background: #ddd;
+}
+
+@media (max-width: 600px) {
+    .dynamic-downloads {
+        padding: 12px;
+    }
+
+    .dynamic-document-grid {
+        grid-template-columns: 1fr;
+    }
+}
