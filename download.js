@@ -1,4 +1,4 @@
-
+const db = firebase.firestore();
 const downloadList = document.getElementById("dynamicDownloadList");
 
 function createDocumentCard(data) {
