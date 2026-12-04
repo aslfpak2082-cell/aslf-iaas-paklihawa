@@ -379,7 +379,7 @@ function loadMessages() {
 }
 // ----- PDF Downloads Management -----
 
-const CLOUD_NAME = "cizs81c";
+const CLOUD_NAME = "cizst81c";
 const UPLOAD_PRESET = "aslf-pdf-uploads";
 
 const docUploadBtn = $("docUploadBtn");
@@ -419,7 +419,7 @@ if (docUploadBtn) {
       formData.append("upload_preset", UPLOAD_PRESET);
 
       const response = await fetch(
-        `https://api.cloudinary.com/v1_1/cizs81c/auto/upload`,
+        `https://api.cloudinary.com/v1_1/cizst81c/auto/upload`,
         {
           method: "POST",
           body: formData
