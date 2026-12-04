@@ -11,7 +11,7 @@ auth.onAuthStateChanged(user => {
   loadPhotos();
   loadActivities();
   loadMessages();
-  loaddocuments();
+  loadDocuments();
 });
 
 $('logoutBtn').addEventListener('click', () => auth.signOut());
@@ -419,12 +419,12 @@ if (docUploadBtn) {
       formData.append("upload_preset", UPLOAD_PRESET);
 
       const response = await fetch(
-       `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`
-        {
-          method: "POST",
-          body: formData
-        }
-      );
+  `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
+  {
+    method: "POST",
+    body: formData
+  }
+);
 
       const result = await response.json();
 
