@@ -1,6 +1,7 @@
 const db = firebase.firestore();
 const downloadList = document.getElementById("dynamicDownloadList");
 
+
 function createDocumentCard(data) {
     const card = document.createElement("div");
     card.className = "dynamic-document-card";
@@ -26,17 +27,32 @@ function createDocumentCard(data) {
     const actions = document.createElement("div");
     actions.className = "document-actions";
 
+    const fileUrl = data.fileUrl;
+
+    // View button
     const viewLink = document.createElement("a");
-    viewLink.href = data.fileUrl;
+    viewLink.href = fileUrl;
     viewLink.target = "_blank";
     viewLink.rel = "noopener noreferrer";
     viewLink.textContent = "View PDF";
     viewLink.className = "view-pdf-btn";
 
+    // Download button
     const downloadLink = document.createElement("a");
-    downloadLink.href = data.fileUrl;
-    downloadLink.target = "_blank";
-    downloadLink.rel = "noopener noreferrer";
+
+    // Cloudinary URL मा attachment flag थप्ने
+    let downloadUrl = fileUrl;
+
+    if (fileUrl && fileUrl.includes("res.cloudinary.com") &&
+        fileUrl.includes("/upload/")) {
+        downloadUrl = fileUrl.replace(
+            "/upload/",
+            "/upload/fl_attachment/"
+        );
+    }
+
+    downloadLink.href = downloadUrl;
+    downloadLink.setAttribute("download", "");
     downloadLink.textContent = "Download";
     downloadLink.className = "download-pdf-btn";
 
@@ -45,6 +61,8 @@ function createDocumentCard(data) {
 
     return card;
 }
+
+   
 
 function createSectionHeading(text) {
     const heading = document.createElement("h2");
